@@ -1,0 +1,1249 @@
+/**
+ * Filtrova — front-end styles.
+ *
+ * Colors, spacing and shapes are CSS custom properties, so themes can
+ * restyle the grid without overriding selectors:
+ *
+ *   .fpshow { --fpshow-accent: #b00020; --fpshow-radius: 8px; }
+ *
+ * Icons are CSS masks, so they take the text color.
+ */
+
+.fpshow {
+	--fpshow-columns: 3;
+	--fpshow-columns-tablet: 2;
+	--fpshow-columns-mobile: 1;
+	--fpshow-gap: 24px;
+	--fpshow-gap-tablet: 20px;
+	--fpshow-gap-mobile: 16px;
+	--fpshow-radius: 18px;
+	--fpshow-control-radius: max(0px, calc(var(--fpshow-radius) - 6px));
+	--fpshow-pill-radius: calc(var(--fpshow-radius) * 2);
+	--fpshow-accent: #111827;
+	--fpshow-accent-text: #fff;
+	--fpshow-ink: #111827;
+	--fpshow-text: #111827;
+	--fpshow-muted: #5b6472;
+	--fpshow-title: var(--fpshow-text);
+	--fpshow-sale: #c2410c;
+	--fpshow-card-bg: #fff;
+	--fpshow-card-border: #e6e7eb;
+	--fpshow-image-bg: #edeef1;
+	--fpshow-image-ratio: 16 / 10;
+	--fpshow-control-border: #e3e5ea;
+	--fpshow-control-bg: #fff;
+	--fpshow-input-bg: #fafafa;
+	--fpshow-chip-bg: #f3f4f6;
+	--fpshow-divider: #f0f1f4;
+	--fpshow-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 8px 24px -14px rgba(15, 23, 42, 0.18);
+	--fpshow-shadow-hover: 0 1px 2px rgba(15, 23, 42, 0.06), 0 16px 32px -18px rgba(15, 23, 42, 0.26);
+	--fpshow-card-padding: 20px 22px;
+	--fpshow-ring: 0 0 0 4px rgba(17, 24, 39, 0.08);
+
+	box-sizing: border-box;
+	margin-block: 0 1.5rem;
+	color: var(--fpshow-text);
+}
+
+.fpshow--products {
+	--fpshow-image-ratio: 4 / 3;
+	--fpshow-image-bg: #e7eff2;
+	--fpshow-card-padding: 16px 18px 18px;
+}
+
+/* Set directly rather than inherited: content slotted into <details>
+   (the summary and the panel) would inherit from the slot instead. */
+.fpshow *,
+.fpshow *::before,
+.fpshow *::after {
+	box-sizing: border-box;
+}
+
+.fpshow [hidden] {
+	display: none !important;
+}
+
+.fpshow-sr-only,
+.fpshow .screen-reader-text {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+.fpshow :focus-visible {
+	outline: 2px solid var(--fpshow-ink);
+	outline-offset: 2px;
+}
+
+/* Icons: a mask filled with the current text color. */
+
+.fpshow__search::before,
+.fpshow__filter-toggle::after,
+.fpshow__sort::before,
+.fpshow__sort::after,
+.fpshow-card__date::before,
+.fpshow-card__button::after,
+.fpshow-card__button--shop::before,
+.fpshow__page--prev::before,
+.fpshow__page--next::after {
+	content: "";
+	flex: none;
+	width: 16px;
+	height: 16px;
+	background-color: currentColor;
+	-webkit-mask: var(--fpshow-icon) center / contain no-repeat;
+	mask: var(--fpshow-icon) center / contain no-repeat;
+}
+
+/* Header: result count and page info */
+
+.fpshow__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 12px;
+	margin: 0 0 16px;
+}
+
+.fpshow__head--quiet {
+	margin: 0;
+}
+
+.fpshow__count {
+	margin: 0;
+	padding: 4px 12px;
+	border: 1px solid var(--fpshow-control-border);
+	border-radius: 999px;
+	background: var(--fpshow-control-bg);
+	color: #374151;
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 1.4;
+}
+
+.fpshow__page-info {
+	margin: 0 0 0 auto;
+	color: var(--fpshow-muted);
+	font-size: 14px;
+}
+
+/* Filter bar */
+
+.fpshow__bar {
+	margin: 0 0 24px;
+}
+
+.fpshow__panel {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+	padding: 14px;
+	border: 1px solid var(--fpshow-card-border);
+	border-radius: var(--fpshow-radius);
+	background: var(--fpshow-control-bg);
+	box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.fpshow__panel:empty {
+	display: none;
+}
+
+.fpshow__search {
+	--fpshow-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");
+
+	position: relative;
+	display: flex;
+	flex: 1 1 320px;
+	align-items: center;
+	min-width: 0;
+	color: #6b7280;
+}
+
+.fpshow__search::before {
+	position: absolute;
+	left: 16px;
+	width: 18px;
+	height: 18px;
+	pointer-events: none;
+}
+
+.fpshow .fpshow__search-input {
+	width: 100%;
+	height: 48px;
+	margin: 0;
+	padding: 0 16px 0 44px;
+	border: 1px solid var(--fpshow-control-border);
+	border-radius: var(--fpshow-control-radius);
+	background: var(--fpshow-input-bg);
+	box-shadow: none;
+	color: var(--fpshow-text);
+	font: inherit;
+	font-size: 16px;
+	line-height: normal;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.fpshow .fpshow__search-input::placeholder {
+	color: #6b7280;
+	opacity: 1;
+}
+
+.fpshow .fpshow__search-input:focus {
+	border-color: var(--fpshow-ink);
+	outline: none;
+	box-shadow: var(--fpshow-ring);
+}
+
+/* Search box narrower than the row: "Search box width" and alignment. */
+.fpshow[style*="--fpshow-search-width"] .fpshow__search {
+	flex: 0 1 var(--fpshow-search-width);
+	min-width: min(100%, 16rem);
+}
+
+.fpshow--search-center .fpshow__search {
+	margin-inline: auto;
+}
+
+.fpshow--search-right .fpshow__search {
+	order: 10;
+	margin-inline-start: auto;
+}
+
+.fpshow__filter {
+	position: relative;
+}
+
+.fpshow__filter-toggle,
+.fpshow__sort {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	height: 48px;
+	border: 1px solid var(--fpshow-control-border);
+	border-radius: var(--fpshow-control-radius);
+	background: var(--fpshow-control-bg);
+	color: var(--fpshow-text);
+	font-size: 14px;
+	font-weight: 500;
+	line-height: 1;
+	white-space: nowrap;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.fpshow__filter-toggle {
+	--fpshow-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+
+	padding: 0 14px 0 16px;
+	cursor: pointer;
+	list-style: none;
+	user-select: none;
+}
+
+.fpshow__filter-toggle::-webkit-details-marker {
+	display: none;
+}
+
+.fpshow__filter-toggle::after {
+	color: #6b7280;
+	transition: transform 0.2s ease;
+}
+
+.fpshow__filter[open] > .fpshow__filter-toggle::after {
+	transform: rotate(180deg);
+}
+
+.fpshow__filter-toggle:hover,
+.fpshow__sort:hover {
+	border-color: #c9cdd5;
+}
+
+.fpshow__filter[open] > .fpshow__filter-toggle,
+.fpshow__sort:focus-within {
+	border-color: var(--fpshow-ink);
+	box-shadow: var(--fpshow-ring);
+}
+
+.fpshow__filter-count {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 20px;
+	height: 20px;
+	padding: 0 6px;
+	border-radius: 999px;
+	background: var(--fpshow-ink);
+	color: #fff;
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.fpshow__filter-panel {
+	position: absolute;
+	z-index: 30;
+	top: calc(100% + 8px);
+	left: 0;
+	min-width: 240px;
+	max-width: min(320px, 90vw);
+	max-height: 320px;
+	margin: 0;
+	padding: 8px;
+	overflow: auto;
+	border: 1px solid var(--fpshow-card-border);
+	border-radius: var(--fpshow-control-radius);
+	background: var(--fpshow-control-bg);
+	box-shadow: 0 22px 44px -22px rgba(15, 23, 42, 0.28), 0 2px 6px rgba(15, 23, 42, 0.06);
+}
+
+.fpshow__options {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.fpshow__filter-help {
+	margin: 4px 10px 8px;
+	color: var(--fpshow-muted);
+	font-size: 13px;
+}
+
+.fpshow__message {
+	margin: 0;
+}
+
+.fpshow__message:not(:empty) {
+	margin: 0 0 16px;
+	padding: 10px 14px;
+	border: 1px solid var(--fpshow-control-border);
+	border-radius: var(--fpshow-control-radius);
+	background: var(--fpshow-control-bg);
+	color: var(--fpshow-text);
+}
+
+.fpshow__option {
+	margin: 0;
+}
+
+.fpshow__option label {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-height: 40px;
+	padding: 6px 10px;
+	padding-inline-start: calc(10px + var(--fpshow-depth, 0) * 16px);
+	border-radius: 8px;
+	color: #374151;
+	font-size: 14px;
+	line-height: 1.35;
+	cursor: pointer;
+}
+
+.fpshow__option label:hover {
+	background: #f6f6f4;
+}
+
+.fpshow__option input {
+	flex: none;
+	width: 18px;
+	height: 18px;
+	margin: 0;
+	accent-color: var(--fpshow-ink);
+}
+
+.fpshow__sort {
+	--fpshow-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 4v16M3 8l4-4 4 4M17 20V4m4 12-4 4-4-4'/%3E%3C/svg%3E");
+
+	position: relative;
+	padding: 0 0 0 14px;
+	margin-inline-start: auto;
+}
+
+.fpshow__sort::before {
+	color: #6b7280;
+}
+
+.fpshow__sort::after {
+	--fpshow-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+
+	position: absolute;
+	right: 12px;
+	color: #6b7280;
+	pointer-events: none;
+}
+
+.fpshow__sort-label {
+	color: var(--fpshow-muted);
+	cursor: pointer;
+}
+
+.fpshow .fpshow__sort-select {
+	height: 100%;
+	margin: 0;
+	padding: 0 36px 0 0;
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+	box-shadow: none;
+	color: inherit;
+	font: inherit;
+	font-weight: 500;
+	cursor: pointer;
+	-webkit-appearance: none;
+	appearance: none;
+}
+
+.fpshow .fpshow__sort-select:focus {
+	outline: none;
+}
+
+/* Category pills */
+
+.fpshow__pills {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-top: 16px;
+}
+
+.fpshow__panel:empty + .fpshow__pills,
+.fpshow__bar > .fpshow__pills:first-child {
+	margin-top: 0;
+}
+
+.fpshow .fpshow__pill {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	height: 44px;
+	margin: 0;
+	padding: 0 16px;
+	border: 1px solid var(--fpshow-control-border);
+	border-radius: var(--fpshow-pill-radius);
+	background: var(--fpshow-control-bg);
+	box-shadow: none;
+	color: #374151;
+	font: inherit;
+	font-size: 14px;
+	font-weight: 500;
+	line-height: 1;
+	white-space: nowrap;
+	cursor: pointer;
+	transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.fpshow .fpshow__pill:hover {
+	border-color: #c9cdd5;
+	color: var(--fpshow-ink);
+}
+
+.fpshow .fpshow__pill[aria-pressed="true"] {
+	border-color: var(--fpshow-ink);
+	background: var(--fpshow-ink);
+	color: #fff;
+}
+
+/* Active filter chips */
+
+.fpshow__active {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin-top: 14px;
+}
+
+.fpshow__chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.fpshow .fpshow__chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	min-height: 32px;
+	margin: 0;
+	padding: 0 8px 0 12px;
+	border: 1px solid var(--fpshow-control-border);
+	border-radius: 999px;
+	background: var(--fpshow-control-bg);
+	color: #374151;
+	font: inherit;
+	font-size: 13px;
+	font-weight: 500;
+	cursor: pointer;
+}
+
+.fpshow .fpshow__chip:hover {
+	border-color: #c9cdd5;
+}
+
+.fpshow__chip-icon {
+	color: #6b7280;
+	font-size: 16px;
+	line-height: 1;
+}
+
+.fpshow .fpshow__clear {
+	margin: 0;
+	padding: 6px 4px;
+	border: 0;
+	background: none;
+	color: var(--fpshow-text);
+	font: inherit;
+	font-size: 13px;
+	font-weight: 600;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+	cursor: pointer;
+}
+
+/* Results grid */
+
+.fpshow__results {
+	transition: opacity 0.2s ease;
+}
+
+.fpshow__results:focus {
+	outline: none;
+}
+
+.fpshow.is-loading .fpshow__results {
+	opacity: 0.55;
+}
+
+.fpshow__grid {
+	--fpshow-grid-columns: var(--fpshow-columns);
+	--fpshow-grid-gap: var(--fpshow-gap);
+
+	display: grid;
+	grid-template-columns: repeat(var(--fpshow-grid-columns), minmax(0, 1fr));
+	align-items: start;
+	gap: var(--fpshow-grid-gap);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.fpshow--equal .fpshow__grid {
+	align-items: stretch;
+}
+
+.fpshow__item {
+	display: flex;
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+}
+
+.fpshow__empty {
+	margin: 0;
+	padding: 48px 24px;
+	border: 1px dashed var(--fpshow-control-border);
+	border-radius: var(--fpshow-radius);
+	color: var(--fpshow-muted);
+	text-align: center;
+}
+
+/* Cards */
+
+.fpshow-card {
+	position: relative;
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	min-width: 0;
+	overflow: hidden;
+	border: 1px solid var(--fpshow-card-border);
+	border-radius: var(--fpshow-radius);
+	background: var(--fpshow-card-bg);
+	box-shadow: var(--fpshow-shadow);
+	color: var(--fpshow-text);
+	transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.fpshow-card:hover {
+	border-color: #d6d8df;
+	box-shadow: var(--fpshow-shadow-hover);
+}
+
+.fpshow-card__media {
+	position: relative;
+	flex: none;
+	aspect-ratio: var(--fpshow-image-ratio);
+	overflow: hidden;
+	background: var(--fpshow-image-bg);
+}
+
+.fpshow-card__media-link {
+	display: block;
+	height: 100%;
+}
+
+.fpshow-card__image {
+	display: block;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	object-fit: cover;
+	transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.fpshow-card__badge {
+	position: absolute;
+	z-index: 1;
+	top: 14px;
+	left: 14px;
+	display: inline-flex;
+	align-items: center;
+	height: 26px;
+	padding: 0 10px;
+	border-radius: 999px;
+	background: var(--fpshow-sale);
+	color: #fff;
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 0.02em;
+	line-height: 1;
+}
+
+.fpshow-card__badge--stock {
+	background: #374151;
+}
+
+.fpshow-card__badge--inline {
+	position: static;
+	align-self: flex-start;
+	margin: 18px 0 0 22px;
+}
+
+.fpshow-card__body {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: 12px;
+	padding: var(--fpshow-card-padding);
+}
+
+.fpshow-card__terms {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.fpshow-card__terms li {
+	margin: 0;
+}
+
+.fpshow-card__term {
+	display: inline-flex;
+	align-items: center;
+	padding: 4px 10px;
+	border-radius: 999px;
+	background: var(--fpshow-chip-bg);
+	color: #4b5563;
+	font-size: 12px;
+	font-weight: 500;
+	line-height: 1.4;
+	text-decoration: none;
+}
+
+.fpshow-card__terms li:first-child .fpshow-card__term {
+	color: var(--fpshow-accent);
+	font-weight: 600;
+}
+
+a.fpshow-card__term:hover {
+	background: #e9eaee;
+	color: var(--fpshow-ink);
+}
+
+.fpshow-card__term--more {
+	padding: 3px 9px;
+	border: 1px solid var(--fpshow-control-border);
+	background: transparent;
+}
+
+.fpshow-card__title {
+	margin: 0;
+	color: var(--fpshow-title);
+	font-size: 19px;
+	font-weight: 600;
+	line-height: 1.38;
+	letter-spacing: -0.012em;
+}
+
+.fpshow-card__title a {
+	color: inherit;
+	text-decoration: none;
+	background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+	transition: background-size 0.3s ease;
+}
+
+.fpshow-card:hover .fpshow-card__title a,
+.fpshow-card__title a:focus-visible {
+	background-size: 100% 1px;
+}
+
+.fpshow-card__price {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 2px 8px;
+	color: var(--fpshow-title);
+	font-size: 16px;
+	font-weight: 700;
+	line-height: 1.4;
+}
+
+.fpshow-card__price ins {
+	order: -1;
+	color: var(--fpshow-sale);
+	text-decoration: none;
+}
+
+.fpshow-card__price del {
+	color: #6b7280;
+	font-size: 14px;
+	font-weight: 500;
+}
+
+.fpshow-card__excerpt {
+	display: -webkit-box;
+	margin: 0;
+	overflow: hidden;
+	color: var(--fpshow-muted);
+	font-size: 14.5px;
+	line-height: 1.6;
+	-webkit-line-clamp: 3;
+	-webkit-box-orient: vertical;
+}
+
+.fpshow-card__footer {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px 12px;
+	margin-top: auto;
+	padding-top: 16px;
+	border-top: 1px solid var(--fpshow-divider);
+}
+
+.fpshow-card__date {
+	--fpshow-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M3 10h18M8 3v4m8-4v4'/%3E%3C/svg%3E");
+
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	color: var(--fpshow-muted);
+	font-size: 13px;
+}
+
+.fpshow-card__date::before {
+	width: 14px;
+	height: 14px;
+}
+
+.fpshow-card__button {
+	--fpshow-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14m-6-6 6 6-6 6'/%3E%3C/svg%3E");
+
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	min-height: 44px;
+	margin-inline-start: auto;
+	color: var(--fpshow-accent);
+	font-size: 14px;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.fpshow-card__button::after {
+	transition: transform 0.2s ease;
+}
+
+.fpshow-card:hover .fpshow-card__button::after,
+.fpshow-card__button:focus-visible::after {
+	transform: translateX(3px);
+}
+
+/* Product cards: category label, price, full-width cart button. */
+
+.fpshow--products .fpshow-card__body {
+	gap: 8px;
+}
+
+.fpshow--products .fpshow-card__term,
+.fpshow--products .fpshow-card__terms li:first-child .fpshow-card__term {
+	padding: 0;
+	border-radius: 0;
+	background: none;
+	color: #6b7280;
+	font-size: 11.5px;
+	font-weight: 600;
+	letter-spacing: 0.09em;
+	text-transform: uppercase;
+}
+
+.fpshow--products .fpshow-card__title {
+	font-size: 17px;
+	line-height: 1.35;
+}
+
+.fpshow--products .fpshow-card__footer {
+	padding-top: 8px;
+	border-top: 0;
+}
+
+.fpshow--products .fpshow-card__button {
+	flex: 1 1 100%;
+	justify-content: center;
+	gap: 8px;
+	height: 44px;
+	min-height: 0;
+	margin: 0;
+	padding: 0 16px;
+	border: 1px solid #d4d7de;
+	border-radius: var(--fpshow-control-radius);
+	background: var(--fpshow-control-bg);
+	color: var(--fpshow-accent);
+	transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.fpshow--products .fpshow-card__button:hover {
+	border-color: var(--fpshow-accent);
+	background: var(--fpshow-accent);
+	color: var(--fpshow-accent-text);
+}
+
+.fpshow--products .fpshow-card__button::after {
+	display: none;
+}
+
+.fpshow-card__button--cart {
+	--fpshow-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='20' r='1.5'/%3E%3Ccircle cx='18' cy='20' r='1.5'/%3E%3Cpath d='M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.6L22 7H6'/%3E%3C/svg%3E");
+}
+
+.fpshow-card__button--external {
+	--fpshow-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 4h6v6m0-6-9 9m7 1v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5'/%3E%3C/svg%3E");
+}
+
+.fpshow-card__button--grid {
+	--fpshow-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='4' width='6' height='6' rx='1'/%3E%3Crect x='14' y='4' width='6' height='6' rx='1'/%3E%3Crect x='4' y='14' width='6' height='6' rx='1'/%3E%3Crect x='14' y='14' width='6' height='6' rx='1'/%3E%3C/svg%3E");
+}
+
+.fpshow-card__button--arrow {
+	--fpshow-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14m-6-6 6 6-6 6'/%3E%3C/svg%3E");
+}
+
+.fpshow-card__button.loading {
+	opacity: 0.6;
+	pointer-events: none;
+}
+
+.fpshow-card__button.added {
+	--fpshow-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E");
+}
+
+.fpshow-card__footer .added_to_cart {
+	flex: 1 1 100%;
+	color: var(--fpshow-accent);
+	font-size: 13px;
+	font-weight: 600;
+	text-align: center;
+}
+
+/* Minimal card style: no card box, a rounded image and a text button. */
+
+.fpshow--style-minimal .fpshow-card {
+	overflow: visible;
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+	box-shadow: none;
+}
+
+.fpshow--style-minimal .fpshow-card__media {
+	border-radius: var(--fpshow-radius);
+}
+
+.fpshow--style-minimal .fpshow-card__body {
+	padding: 16px 0 0;
+}
+
+.fpshow--style-minimal .fpshow-card__footer {
+	padding-top: 0;
+	border-top: 0;
+}
+
+.fpshow--style-minimal.fpshow--products .fpshow-card__button {
+	flex: none;
+	justify-content: flex-start;
+	height: auto;
+	min-height: 36px;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--fpshow-accent);
+}
+
+.fpshow--style-minimal.fpshow--products .fpshow-card__button:hover {
+	background: none;
+	color: var(--fpshow-accent);
+	text-decoration: underline;
+}
+
+/* List layout: image beside the text, one card per row. */
+
+.fpshow--list .fpshow__grid {
+	--fpshow-grid-columns: 1;
+}
+
+.fpshow--list .fpshow-card {
+	flex-direction: row;
+}
+
+.fpshow--list .fpshow-card__media {
+	flex: 0 0 min(38%, 380px);
+	aspect-ratio: auto;
+	min-height: 200px;
+}
+
+.fpshow--list .fpshow-card__media-link {
+	position: absolute;
+	inset: 0;
+}
+
+.fpshow--list .fpshow-card__body {
+	justify-content: center;
+}
+
+.fpshow--list .fpshow-card__title {
+	font-size: 22px;
+}
+
+.fpshow--list.fpshow--style-minimal .fpshow-card__body {
+	padding: 0 0 0 24px;
+}
+
+/* Pagination */
+
+.fpshow__pagination {
+	margin-top: 40px;
+}
+
+.fpshow__pages {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+}
+
+.fpshow__page-list {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.fpshow__page-list li {
+	margin: 0;
+}
+
+.fpshow .fpshow__page {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	min-width: 44px;
+	height: 44px;
+	margin: 0;
+	padding: 0 12px;
+	border: 1px solid var(--fpshow-control-border);
+	border-radius: var(--fpshow-control-radius);
+	background: var(--fpshow-control-bg);
+	box-shadow: none;
+	color: var(--fpshow-text);
+	font: inherit;
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1;
+	cursor: pointer;
+	transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.fpshow .fpshow__page:hover:not([disabled]):not([aria-current]) {
+	border-color: #c9cdd5;
+}
+
+.fpshow .fpshow__page[aria-current="page"] {
+	border-color: var(--fpshow-ink);
+	background: var(--fpshow-ink);
+	color: #fff;
+	cursor: default;
+}
+
+.fpshow .fpshow__page[disabled] {
+	opacity: 0.45;
+	cursor: default;
+}
+
+.fpshow__page--prev {
+	--fpshow-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m15 18-6-6 6-6'/%3E%3C/svg%3E");
+}
+
+.fpshow__page--next {
+	--fpshow-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E");
+}
+
+.fpshow .fpshow__page--next {
+	padding: 0 12px 0 16px;
+}
+
+.fpshow__page-gap {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	padding: 0 4px;
+	color: var(--fpshow-muted);
+}
+
+.fpshow__page-status {
+	display: none;
+	margin: 0 8px;
+	color: var(--fpshow-text);
+	font-size: 14px;
+	font-weight: 500;
+}
+
+/* Tablets: up to 1024px wide. */
+
+@media (max-width: 1024px) {
+	.fpshow__grid {
+		--fpshow-grid-columns: var(--fpshow-columns-tablet);
+		--fpshow-grid-gap: var(--fpshow-gap-tablet);
+	}
+}
+
+/* Phones: up to 767px wide. */
+
+@media (max-width: 767px) {
+	.fpshow__grid {
+		--fpshow-grid-columns: var(--fpshow-columns-mobile);
+		--fpshow-grid-gap: var(--fpshow-gap-mobile);
+	}
+
+	.fpshow__page-info {
+		display: none;
+	}
+
+	/* The panel box goes; search gets its own row, dropdowns and sort share one. */
+	.fpshow__panel {
+		gap: 8px;
+		padding: 0;
+		border: 0;
+		background: none;
+		box-shadow: none;
+	}
+
+	.fpshow__search,
+	.fpshow[style*="--fpshow-search-width"] .fpshow__search {
+		flex: 1 1 100%;
+		order: 0;
+		margin: 0 0 2px;
+	}
+
+	.fpshow .fpshow__search-input {
+		background: var(--fpshow-control-bg);
+	}
+
+	.fpshow__filter,
+	.fpshow__sort {
+		flex: 1 1 calc(50% - 4px);
+		min-width: 0;
+		margin: 0;
+	}
+
+	.fpshow__filter-toggle,
+	.fpshow__sort {
+		justify-content: center;
+		width: 100%;
+		height: 44px;
+	}
+
+	.fpshow__sort {
+		padding: 0 0 0 12px;
+	}
+
+	.fpshow__sort-label {
+		position: absolute !important;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip: rect(0, 0, 0, 0);
+		white-space: nowrap;
+	}
+
+	.fpshow .fpshow__sort-select {
+		min-width: 0;
+		padding-right: 30px;
+		text-overflow: ellipsis;
+	}
+
+	.fpshow__pills {
+		margin-top: 10px;
+	}
+
+	/* "Swipe": pills stay on one line, so the posts stay above the fold. */
+	.fpshow--pills-swipe .fpshow__pills {
+		flex-wrap: nowrap;
+		overflow-x: auto;
+		padding: 2px 1px;
+		scroll-snap-type: x proximity;
+		scrollbar-width: none;
+		-webkit-overflow-scrolling: touch;
+	}
+
+	.fpshow--pills-swipe .fpshow__pills::-webkit-scrollbar {
+		display: none;
+	}
+
+	.fpshow--pills-swipe .fpshow__pill {
+		scroll-snap-align: start;
+	}
+
+	.fpshow-card {
+		--fpshow-card-padding: 16px 18px;
+	}
+
+	.fpshow-card__title {
+		font-size: 18px;
+		line-height: 1.35;
+	}
+
+	.fpshow-card__excerpt {
+		display: none;
+	}
+
+	.fpshow-card__footer {
+		padding-top: 4px;
+	}
+
+	.fpshow--products .fpshow-card {
+		--fpshow-card-padding: 12px 12px 14px;
+	}
+
+	.fpshow--products .fpshow-card__title {
+		font-size: 15px;
+	}
+
+	.fpshow--products .fpshow-card__price {
+		font-size: 15px;
+	}
+
+	.fpshow--products .fpshow-card__button {
+		gap: 6px;
+		height: 40px;
+		padding: 0 10px;
+		font-size: 13px;
+	}
+
+	.fpshow-card__badge {
+		top: 10px;
+		left: 10px;
+	}
+
+	.fpshow--list .fpshow-card {
+		flex-direction: column;
+	}
+
+	.fpshow--list .fpshow-card__media {
+		flex: none;
+		aspect-ratio: var(--fpshow-image-ratio);
+		min-height: 0;
+	}
+
+	.fpshow--list .fpshow-card__media-link {
+		position: static;
+	}
+
+	.fpshow--list .fpshow-card__title {
+		font-size: 18px;
+	}
+
+	.fpshow--list.fpshow--style-minimal .fpshow-card__body {
+		padding: 14px 0 0;
+	}
+
+	.fpshow__pagination {
+		margin-top: 28px;
+	}
+
+	/* Page numbers collapse to "‹ Page 2 of 5 ›". */
+	.fpshow__page-list {
+		display: none;
+	}
+
+	.fpshow__page-status {
+		display: block;
+	}
+
+	.fpshow__page-text {
+		position: absolute !important;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip: rect(0, 0, 0, 0);
+		white-space: nowrap;
+	}
+
+	.fpshow .fpshow__page--next {
+		padding: 0 12px;
+	}
+}
+
+/* Block editor preview: controls are visible but not interactive. */
+
+.fpshow.is-preview .fpshow__bar,
+.fpshow.is-preview .fpshow__pagination,
+.fpshow.is-preview .fpshow-card a {
+	pointer-events: none;
+}
+
+.fpshow-notice {
+	padding: 1rem;
+	border: 1px dashed rgba(127, 127, 127, 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.fpshow-card,
+	.fpshow__results,
+	.fpshow-card__image,
+	.fpshow-card__button::after,
+	.fpshow-card__title a {
+		transition: none;
+	}
+
+	.fpshow-card:hover .fpshow-card__image,
+	.fpshow-card:hover .fpshow-card__button::after {
+		transform: none;
+	}
+}
