@@ -2,9 +2,9 @@
 Contributors: bayejid00
 Tags: post filter, ajax filter, product filter, post grid, woocommerce
 Requires at least: 6.5
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.1.2
+Stable tag: 0.1.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -158,6 +158,9 @@ Tablet settings apply up to 1024px and phone settings up to 767px. These match c
 
 == Changelog ==
 
+= 0.1.3 =
+* Update the WordPress tested-up-to declaration to 7.2.
+
 = 0.1.2 =
 * Batch FluentCart product details, price ranges, and checkout variation data per grid page.
 * Keep WooCommerce cart links on storefront pages after filtering. Link FluentCart products with multiple variations to their product pages.
@@ -173,6 +176,9 @@ Tablet settings apply up to 1024px and phone settings up to 767px. These match c
 * WooCommerce and FluentCart prices, discount and stock badges, and add to cart or buy now buttons.
 
 == Upgrade Notice ==
+
+= 0.1.3 =
+Updates the WordPress tested-up-to declaration to 7.2.
 
 = 0.1.2 =
 Improves FluentCart grid performance and fixes cart links and filter controls.

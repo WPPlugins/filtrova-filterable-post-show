@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Filtrova – Filterable Post Show
  * Description:       Display posts and products in grids with instant taxonomy filters, search, sorting, and pagination.
- * Version:           0.1.2
+ * Version:           0.1.3
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Author:            bayejid00
@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'FPSHOW_VERSION', '0.1.2' );
+define( 'FPSHOW_VERSION', '0.1.3' );
 define( 'FPSHOW_FILE', __FILE__ );
 define( 'FPSHOW_PATH', plugin_dir_path( __FILE__ ) );
 define( 'FPSHOW_URL', plugin_dir_url( __FILE__ ) );
